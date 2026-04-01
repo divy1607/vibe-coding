@@ -1,0 +1,21 @@
+{
+  "name": "pulse-analytics",
+  "version": "1.0.0",
+  "description": "Pulse Analytics — Full-stack real-time analytics platform",
+  "private": true,
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "test": "cd server && npm test",
+    "seed": "cd server && node scripts/seed.js",
+    "docker:build": "docker build -t pulse-analytics .",
+    "docker:run": "docker run -p 3000:3000 pulse-analytics"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
